@@ -222,6 +222,21 @@
       background-image: none;
       padding-right: 1rem;
       text-align: left;
+      direction: ltr;
+    }
+    input[type="date"]::-webkit-datetime-edit {
+      text-align: left;
+    }
+    input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+      text-align: left;
+    }
+    input[type="date"]::-webkit-datetime-edit-text {
+      text-align: left;
+    }
+    input[type="date"]::-webkit-datetime-edit-year-field,
+    input[type="date"]::-webkit-datetime-edit-month-field,
+    input[type="date"]::-webkit-datetime-edit-day-field {
+      text-align: left;
     }
     /* Hide native date picker calendar icon for visual consistency */
     input[type="date"]::-webkit-calendar-picker-indicator {
