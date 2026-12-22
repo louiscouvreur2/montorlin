@@ -160,7 +160,9 @@
     /* Mobile: ensure card has proper side margins and doesn't overflow */
     @media (max-width: 479px) {
       .card {
-        padding: clamp(1rem, 3vw, 1.25rem);
+        margin: 0.5rem auto;
+        border-radius: 20px;
+        padding: 1rem;
       }
     }
     .logo {
@@ -185,50 +187,30 @@
     h1 { font-size: 1.8rem; font-weight: 400; letter-spacing: 0.05em; color: var(--cream); margin-bottom: 0.25rem; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     h2 { font-size: 1.3rem; font-weight: 400; color: var(--cream); margin-bottom: 0.75rem; }
     h3 { font-size: 1.1rem; font-weight: 500; color: var(--cream); margin-bottom: 0.5rem; }
-    .form-group {
-      margin-bottom: clamp(1rem, 3vw, 1.5rem); }
+    .form-group { margin-bottom: 1.25rem; }
     label {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+      opacity: 1;
       font-family: system-ui, -apple-system, sans-serif;
     }
     input, select, textarea {
-      font-size: clamp(1rem, 3vw, 1.125rem);
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba(13, 26, 13, 0.8);
+      border: 2px solid rgba(74, 107, 58, 0.3);
+      border-radius: 12px;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 1rem;
       transition: all 0.3s ease;
       outline: none;
       min-height: var(--touch-target);
-    }
-    /* Ensure date inputs match text inputs exactly */
-    input[type="date"] {
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      background-image: none;
-      padding-right: 1rem;
-      text-align: left;
-      direction: ltr;
-    }
-    input[type="date"]::-webkit-datetime-edit {
-      text-align: left;
-    }
-    input[type="date"]::-webkit-datetime-edit-fields-wrapper {
-      text-align: left;
-    }
-    input[type="date"]::-webkit-datetime-edit-text {
-      text-align: left;
-    }
-    input[type="date"]::-webkit-datetime-edit-year-field,
-    input[type="date"]::-webkit-datetime-edit-month-field,
-    input[type="date"]::-webkit-datetime-edit-day-field {
-      text-align: left;
-    }
-    /* Hide native date picker calendar icon for visual consistency */
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      display: none;
-    }
-    input[type="date"]::-webkit-inner-spin-button,
-    input[type="date"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
     }
     input::placeholder, textarea::placeholder { color: rgba(200, 220, 200, 0.5); }
     input:focus, select:focus, textarea:focus {
@@ -238,8 +220,11 @@
     }
     input:not(:placeholder-shown), select:not([value=""]) { border-color: var(--cream); }
     .btn {
-      padding: clamp(0.875rem, 2.5vw, 1rem) clamp(1.25rem, 4vw, 1.5rem);
-      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      padding: 0.875rem 1.5rem;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -340,7 +325,14 @@
       flex-shrink: 0;
     }
     .sync-indicator {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.5rem;
+      background: rgba(74, 107, 58, 0.15);
+      border: 1px solid rgba(74, 107, 58, 0.3);
+      border-radius: 999px;
+      font-size: 0.6rem;
       font-weight: 500;
       color: var(--gold-light);
       text-transform: uppercase;
@@ -368,7 +360,8 @@
     }
     .user-avatar:hover { transform: scale(1.05); }
     .header-btn {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+      padding: 0.375rem 0.625rem;
+      font-size: 0.7rem;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -443,7 +436,11 @@
     }
     .calendar-header-title { font-size: 1.1rem; color: var(--cream); margin: 0; }
     .next-reservation-banner {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+      background: linear-gradient(90deg, var(--copper) 0%, var(--copper-light) 100%);
+      color: var(--forest-dark);
+      padding: 0.375rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -482,7 +479,9 @@
       padding: 0 3px;
     }
     .calendar-day-name {
-      font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+      text-align: center;
+      padding: 0.5rem 0;
+      font-size: 0.6rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -492,7 +491,9 @@
       font-variant-numeric: tabular-nums;
     }
     .calendar-grid {
-      gap: clamp(3px, 1vw, 6px);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
     }
     .calendar-day {
       aspect-ratio: 1;
@@ -619,8 +620,7 @@
     }
     .reservation-detail-title { font-size: 1.1rem; color: var(--cream); font-weight: 500; margin: 0; }
     .reservation-detail-meta { display: flex; flex-direction: column; gap: 0.375rem; font-size: 0.8rem; color: var(--cream); }
-    .reservation-detail-dates {
-      font-size: clamp(0.8rem, 2.5vw, 0.95rem); }
+    .reservation-detail-dates { display: flex; gap: 1rem; font-size: 0.75rem; }
     .reservation-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
     .reservation-actions .btn { flex: 1; }
 
@@ -646,15 +646,12 @@
     }
     .reservation-item-info { flex: 1; min-width: 180px; }
     .reservation-item-title { font-weight: 600; color: var(--cream); margin-bottom: 0.2rem; font-size: 0.95rem; }
-    .reservation-item-meta {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem); color: var(--cream); flex-wrap: wrap; }
+    .reservation-item-meta { display: flex; gap: 1rem; font-size: 0.7rem; color: var(--cream); flex-wrap: wrap; }
     .reservation-item-actions { display: flex; gap: 0.375rem; }
-    .reservation-item-actions .btn {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem); }
+    .reservation-item-actions .btn { padding: 0.5rem 0.875rem; font-size: 0.75rem; }
 
     .color-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(74, 107, 58, 0.2); }
-    .color-legend-item {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem); color: var(--cream); }
+    .color-legend-item { display: flex; align-items: center; gap: 0.375rem; font-size: 0.7rem; color: var(--cream); }
     .color-legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
     /* ALBUM STYLES */
@@ -683,7 +680,14 @@
       scroll-snap-align: start;
     }
     .album-tab-btn {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+      scroll-snap-align: start;
+      padding: 0.5rem 0.875rem;
+      background: var(--forest-light);
+      border: 1px solid rgba(74, 107, 58, 0.3);
+      border-radius: 999px;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.75rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -735,8 +739,7 @@
     .album-checkbox input[type="checkbox"] {
       width: 20px; height: 20px; accent-color: var(--gold); cursor: pointer;
     }
-    .album-checkbox-label {
-      font-size: clamp(0.85rem, 2.8vw, 1rem); flex: 1; cursor: pointer; }
+    .album-checkbox-label { color: var(--cream); font-size: 0.9rem; flex: 1; cursor: pointer; }
 
     .upload-zone {
       border: 2px dashed rgba(74, 107, 58, 0.4);
@@ -756,8 +759,7 @@
     .upload-zone input { display: none; }
     .upload-zone svg { width: 48px; height: 48px; margin-bottom: 0.75rem; opacity: 0.6; }
     .upload-zone p { margin: 0; font-size: 0.85rem; }
-    .upload-zone small {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem); }
+    .upload-zone small { opacity: 0.6; font-size: 0.7rem; }
 
     .album-grid {
       display: grid;
@@ -800,7 +802,7 @@
       min-height: 48px;
     }
     .photo-title {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+      font-size: 0.7rem;
       font-weight: 500;
       color: var(--cream);
       white-space: nowrap;
@@ -826,7 +828,13 @@
     }
     .photo-card:hover .photo-actions { opacity: 1; }
     .photo-action-btn {
-      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: var(--forest-light);
+      border: 1px solid rgba(74, 107, 58, 0.3);
+      color: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s ease; font-size: 0.75rem;
     }
     .photo-action-btn:hover {
       background: var(--forest);
@@ -934,7 +942,7 @@
       gap: 0.75rem;
     }
     .photo-modal-meta {
-      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      font-size: 0.75rem;
       color: var(--cream-muted);
       display: flex;
       gap: 1rem;
@@ -951,45 +959,37 @@
     /* Login Page Enhancements */
     .login-card { max-width: 420px; margin: 1rem auto; text-align: center; }
     .login-footer {
-      font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
       color: var(--cream-muted);
     }
     .login-footer a { color: var(--gold-light); text-decoration: none; }
     .login-footer a:hover { text-decoration: underline; }
-                
-    /* === TOUCH TARGET ENHANCEMENTS === */
-    .btn, button, input[type="button"], input[type="submit"], .calendar-nav-btn, .tab-btn, .modal-close, .photo-modal-nav, .header-btn, .user-avatar {
-      min-height: 48px;
-      min-width: 48px;
+    .password-wrapper { position: relative; }
+    .password-toggle {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--cream-muted);
+      cursor: pointer;
+      padding: 0.25rem;
+      display: flex; align-items: center; justify-content: center;
+      min-width: 32px; min-height: 32px;
     }
-    input, select, textarea {
-      min-height: 48px;
-    }
-    .calendar-day {
-      min-height: 52px;
-      aspect-ratio: 1;
-    }
-    .reservation-chip, .color-legend-dot {
-      min-height: 28px;
-    }
-    .album-tab-btn {
-      min-height: 40px;
-      min-width: 40px;
-    }
-    .sync-indicator {
-      min-height: 32px;
-    }
-    
+    .password-toggle:hover { color: var(--gold); }
+
     /* Mobile-first responsive */
     @media (min-width: 480px) {
       .card { padding: 2rem; margin: 1rem auto; border-radius: 24px; }
-      h1 {
-      font-size: clamp(1.75rem, 6vw, 2.5rem); }
+      h1 { font-size: 2.2rem; }
       .logo-icon { width: 72px; height: 72px; }
       .logo-icon svg { width: 36px; height: 36px; }
       .calendar-day { min-height: 100px; padding: 0.5rem; }
-      .day-number {
-      font-size: clamp(1rem, 3vw, 1.25rem); }
+      .day-number { font-size: 1.1rem; }
       .form-row { grid-template-columns: 1fr 1fr; }
       .reservation-item { flex-wrap: nowrap; }
       .reservation-item-actions { width: auto; }
@@ -1054,13 +1054,24 @@
 
     <form id="loginForm" novalidate>
       <div class="form-group">
-        <label for="prenom">Prénom</label>
+        <label for="prenom">TON PRÉNOM</label>
         <input type="text" id="prenom" name="prenom" autocomplete="given-name" required aria-required="true" placeholder=" ">
       </div>
-      
+      <div class="form-group">
+        <label for="password">MOT DE PASSE</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" autocomplete="current-password" required aria-required="true" placeholder=" ">
+          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Afficher/Masquer le mot de passe">
+            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
       <button type="submit" class="btn" style="width: 100%;" id="submitBtn"><span>Entrer</span></button>
     </form>
-    <div class="login-footer"></div>
+    <div class="login-footer">Mot de passe familial</div>
   </main>
 
   <!-- APP VIEW (hidden initially) -->
@@ -1178,13 +1189,15 @@
           <label for="resTitle">Titre</label>
           <input type="text" id="resTitle" placeholder="Titre" required maxlength="100">
         </div>
-        <div class="form-group">
-          <label for="resStart">Arrivée</label>
-          <input type="date" id="resStart" required>
-        </div>
-        <div class="form-group">
-          <label for="resEnd">Départ</label>
-          <input type="date" id="resEnd" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resStart">Arrivée</label>
+            <input type="date" id="resStart" required>
+          </div>
+          <div class="form-group">
+            <label for="resEnd">Départ</label>
+            <input type="date" id="resEnd" required>
+          </div>
         </div>
         <div class="form-group">
           <label for="resColor">Couleur</label>
@@ -1268,7 +1281,8 @@
     const reservationsRef = ref(db, 'reservations');
     console.log("[DEBUG] Firebase initialized, db:", db, "reservationsRef:", reservationsRef);
 
-    
+    const FAMILY_PASSWORD = "refuge2026";
+
     const RESERVATION_COLORS = [
       { value: '#e8c06a', label: 'Or' },
       { value: '#6ab8e8', label: 'Bleu' },
@@ -1780,7 +1794,8 @@
       }
       const prenomInput = document.getElementById('prenom');
       if (prenomInput) prenomInput.style.borderColor = 'rgba(239, 68, 68, 0.5)';
-      
+      const passwordInput = document.getElementById('password');
+      if (passwordInput) passwordInput.style.borderColor = 'rgba(239, 68, 68, 0.5)';
       setTimeout(() => {
         const p = document.getElementById('prenom');
         if (p) p.style.borderColor = '';
@@ -2792,7 +2807,9 @@
           const errorMsg = document.getElementById('errorMsg');
 
           const prenom = prenomInput?.value?.trim();
-                    console.log("[DEBUG] Login attempt:", prenom);
+          const password = passwordInput?.value;
+
+          console.log("[DEBUG] Login attempt:", prenom, password);
 
           if (errorMsg) errorMsg.classList.remove('show');
           if (submitBtn) {
@@ -2803,7 +2820,13 @@
 
           await new Promise(r => setTimeout(r, 600));
 
-          
+          console.log("[DEBUG] Password check:", password, "vs", FAMILY_PASSWORD);
+
+          if (password !== FAMILY_PASSWORD) {
+            showError("Mot de passe incorrect");
+            resetButton();
+            return;
+          }
 
           if (!prenom) {
             showError("Entre ton prénom.");
@@ -2842,7 +2865,19 @@
         });
       }
 
-      
+      // Password toggle
+      const passwordToggle = document.getElementById('passwordToggle');
+      const passwordInput = document.getElementById('password');
+      const eyeIcon = document.getElementById('eyeIcon');
+      if (passwordToggle && passwordInput && eyeIcon) {
+        passwordToggle.addEventListener('click', () => {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          eyeIcon.innerHTML = isPassword
+            ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"></path>'
+            : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+        });
+      }
 
       // Load saved user
       const savedUser = localStorage.getItem('montorlin-user');
