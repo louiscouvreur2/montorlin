@@ -340,14 +340,7 @@
       flex-shrink: 0;
     }
     .sync-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      padding: 0.25rem 0.5rem;
-      background: rgba(74, 107, 58, 0.15);
-      border: 1px solid rgba(74, 107, 58, 0.3);
-      border-radius: 999px;
-      font-size: 0.6rem;
+      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
       font-weight: 500;
       color: var(--gold-light);
       text-transform: uppercase;
@@ -450,11 +443,7 @@
     }
     .calendar-header-title { font-size: 1.1rem; color: var(--cream); margin: 0; }
     .next-reservation-banner {
-      background: linear-gradient(90deg, var(--copper) 0%, var(--copper-light) 100%);
-      color: var(--forest-dark);
-      padding: 0.375rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -664,7 +653,8 @@
       font-size: clamp(0.75rem, 2.5vw, 0.875rem); }
 
     .color-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(74, 107, 58, 0.2); }
-    .color-legend-item { display: flex; align-items: center; gap: 0.375rem; font-size: 0.7rem; color: var(--cream); }
+    .color-legend-item {
+      font-size: clamp(0.75rem, 2.5vw, 0.875rem); color: var(--cream); }
     .color-legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
     /* ALBUM STYLES */
@@ -835,13 +825,7 @@
     }
     .photo-card:hover .photo-actions { opacity: 1; }
     .photo-action-btn {
-      width: 28px; height: 28px;
-      border-radius: 6px;
-      background: var(--forest-light);
-      border: 1px solid rgba(74, 107, 58, 0.3);
-      color: var(--cream);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: all 0.2s ease; font-size: 0.75rem;
+      font-size: clamp(0.75rem, 2.5vw, 0.875rem);
     }
     .photo-action-btn:hover {
       background: var(--forest);
@@ -949,7 +933,7 @@
       gap: 0.75rem;
     }
     .photo-modal-meta {
-      font-size: 0.75rem;
+      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
       color: var(--cream-muted);
       display: flex;
       gap: 1rem;
