@@ -284,6 +284,8 @@
     input[type="date"] { appearance: none; }
     .btn {
       padding: clamp(0.875rem, 2.5vw, 1rem) clamp(1.25rem, 4vw, 1.5rem);
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
       border: none;
       border-radius: var(--radius-md);
       font-family: inherit;
@@ -717,6 +719,29 @@
       min-height: 32px;
     }
 
+    /* === TOUCH TARGET ENHANCEMENTS === */
+    .btn, button, input[type="button"], input[type="submit"], .calendar-nav-btn, .tab-btn, .modal-close, .photo-modal-nav, .header-btn, .user-avatar {
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+    }
+    input, select, textarea {
+      min-height: var(--touch-target);
+    }
+    .calendar-day {
+      min-height: clamp(56px, 14vw, 72px);
+      aspect-ratio: 1;
+    }
+    .reservation-chip, .color-legend-dot {
+      min-height: 28px;
+    }
+    .album-tab-btn {
+      min-height: 40px;
+      min-width: 40px;
+    }
+    .sync-indicator {
+      min-height: 32px;
+    }
+    
     /* === TOUCH TARGET ENHANCEMENTS === */
     .btn, button, input[type="button"], input[type="submit"], .calendar-nav-btn, .tab-btn, .modal-close, .photo-modal-nav, .header-btn, .user-avatar {
       min-height: var(--touch-target);
