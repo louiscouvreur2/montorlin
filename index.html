@@ -160,9 +160,7 @@
     /* Mobile: ensure card has proper side margins and doesn't overflow */
     @media (max-width: 479px) {
       .card {
-        margin: 0.5rem auto;
-        border-radius: 20px;
-        padding: 1rem;
+        padding: clamp(1rem, 3vw, 1.25rem);
       }
     }
     .logo {
@@ -187,29 +185,15 @@
     h1 { font-size: 1.8rem; font-weight: 400; letter-spacing: 0.05em; color: var(--cream); margin-bottom: 0.25rem; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     h2 { font-size: 1.3rem; font-weight: 400; color: var(--cream); margin-bottom: 0.75rem; }
     h3 { font-size: 1.1rem; font-weight: 500; color: var(--cream); margin-bottom: 0.5rem; }
-    .form-group { margin-bottom: 1.25rem; }
+    .form-group {
+      margin-bottom: clamp(1rem, 3vw, 1.5rem); }
     label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 0.4rem;
+      margin-bottom: clamp(0.35rem, 1.5vw, 0.5rem);
       opacity: 1;
       font-family: system-ui, -apple-system, sans-serif;
     }
     input, select, textarea {
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      padding: 0.875rem 1rem;
-      background: rgba(13, 26, 13, 0.8);
-      border: 2px solid rgba(74, 107, 58, 0.3);
-      border-radius: 12px;
-      color: var(--cream);
-      font-family: inherit;
-      font-size: 1rem;
+      font-size: clamp(1rem, 3vw, 1.125rem);
       transition: all 0.3s ease;
       outline: none;
       min-height: var(--touch-target);
@@ -255,11 +239,8 @@
     }
     input:not(:placeholder-shown), select:not([value=""]) { border-color: var(--cream); }
     .btn {
-      padding: 0.875rem 1.5rem;
-      border: none;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.9rem;
+      padding: clamp(0.875rem, 2.5vw, 1rem) clamp(1.25rem, 4vw, 1.5rem);
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -514,9 +495,7 @@
       padding: 0 3px;
     }
     .calendar-day-name {
-      text-align: center;
-      padding: 0.5rem 0;
-      font-size: 0.6rem;
+      font-size: clamp(0.7rem, 2.2vw, 0.85rem);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -526,9 +505,7 @@
       font-variant-numeric: tabular-nums;
     }
     .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
+      gap: clamp(3px, 1vw, 6px);
     }
     .calendar-day {
       aspect-ratio: 1;
@@ -1001,14 +978,40 @@
     }
     .login-footer a { color: var(--gold-light); text-decoration: none; }
     .login-footer a:hover { text-decoration: underline; }
-                /* Mobile-first responsive */
+                
+    /* === TOUCH TARGET ENHANCEMENTS === */
+    .btn, button, input[type="button"], input[type="submit"], .calendar-nav-btn, .tab-btn, .modal-close, .photo-modal-nav, .header-btn, .user-avatar {
+      min-height: 48px;
+      min-width: 48px;
+    }
+    input, select, textarea {
+      min-height: 48px;
+    }
+    .calendar-day {
+      min-height: 52px;
+      aspect-ratio: 1;
+    }
+    .reservation-chip, .color-legend-dot {
+      min-height: 28px;
+    }
+    .album-tab-btn {
+      min-height: 40px;
+      min-width: 40px;
+    }
+    .sync-indicator {
+      min-height: 32px;
+    }
+    
+    /* Mobile-first responsive */
     @media (min-width: 480px) {
       .card { padding: 2rem; margin: 1rem auto; border-radius: 24px; }
-      h1 { font-size: 2.2rem; }
+      h1 {
+      font-size: clamp(1.75rem, 6vw, 2.5rem); }
       .logo-icon { width: 72px; height: 72px; }
       .logo-icon svg { width: 36px; height: 36px; }
       .calendar-day { min-height: 100px; padding: 0.5rem; }
-      .day-number { font-size: 1.1rem; }
+      .day-number {
+      font-size: clamp(1rem, 3vw, 1.25rem); }
       .form-row { grid-template-columns: 1fr 1fr; }
       .reservation-item { flex-wrap: nowrap; }
       .reservation-item-actions { width: auto; }
