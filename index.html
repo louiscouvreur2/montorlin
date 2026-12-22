@@ -354,7 +354,113 @@
     }
 
        }
-        /* Mobile-first responsive */
+    
+    /* === VISUAL POLISH IMPROVEMENTS === */
+    
+    /* Better vertical centering on mobile */
+    @media (max-width: 479px) {
+      body {
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        padding-top: var(--spacing-lg);
+        padding-bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom));
+      }
+      .card {
+        margin: var(--spacing-sm) auto;
+      }
+    }
+    
+    @media (min-width: 480px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding-top: var(--spacing-xl);
+        padding-bottom: var(--spacing-xl);
+      }
+    }
+    
+    /* Better input focus and placeholder styling */
+    input::placeholder {
+      color: var(--cream-muted);
+      opacity: 0.5;
+      transition: opacity 0.2s ease;
+    }
+    input:focus::placeholder {
+      opacity: 0.2;
+    }
+    input:not(:placeholder-shown) {
+      border-color: var(--gold);
+    }
+    
+    /* Better button states */
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    
+    /* Better card depth */
+    .card {
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 1px rgba(74, 107, 58, 0.2);
+    }
+    
+    /* Smoother mountain animations */
+    .mountain {
+      will-change: transform;
+    }
+    
+    /* Better moon glow */
+    .moon {
+      filter: drop-shadow(0 0 20px rgba(212, 168, 67, 0.5));
+    }
+    
+    /* Subtle stars animation */
+    .stars {
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+    
+    /* Better form group transitions */
+    .form-group {
+      transition: all 0.2s ease;
+    }
+    .form-group:focus-within {
+      transform: translateY(-1px);
+    }
+    .form-group:focus-within label {
+      color: var(--gold);
+    }
+    
+    /* Better error message */
+    .error-message {
+      backdrop-filter: blur(8px);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    
+    /* Reduced motion respect */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .mountains, .moon, .stars {
+        animation: none !important;
+      }
+    }
+
+    /* Mobile-first responsive */
     @media (min-width: 480px) {
       .card { padding: var(--spacing-lg); }
       .form-row { grid-template-columns: 1fr 1fr; }
