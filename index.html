@@ -966,23 +966,7 @@
     }
     .login-footer a { color: var(--gold-light); text-decoration: none; }
     .login-footer a:hover { text-decoration: underline; }
-    .password-wrapper { position: relative; }
-    .password-toggle {
-      position: absolute;
-      right: 0.75rem;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--cream-muted);
-      cursor: pointer;
-      padding: 0.25rem;
-      display: flex; align-items: center; justify-content: center;
-      min-width: 32px; min-height: 32px;
-    }
-    .password-toggle:hover { color: var(--gold); }
-
-    /* Mobile-first responsive */
+                /* Mobile-first responsive */
     @media (min-width: 480px) {
       .card { padding: 2rem; margin: 1rem auto; border-radius: 24px; }
       h1 { font-size: 2.2rem; }
@@ -1054,24 +1038,13 @@
 
     <form id="loginForm" novalidate>
       <div class="form-group">
-        <label for="prenom">TON PRÉNOM</label>
+        <label for="prenom">Prénom</label>
         <input type="text" id="prenom" name="prenom" autocomplete="given-name" required aria-required="true" placeholder=" ">
       </div>
-      <div class="form-group">
-        <label for="password">MOT DE PASSE</label>
-        <div class="password-wrapper">
-          <input type="password" id="password" name="password" autocomplete="current-password" required aria-required="true" placeholder=" ">
-          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Afficher/Masquer le mot de passe">
-            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </button>
-        </div>
-      </div>
+      
       <button type="submit" class="btn" style="width: 100%;" id="submitBtn"><span>Entrer</span></button>
     </form>
-    <div class="login-footer">Mot de passe familial</div>
+    <div class="login-footer"></div>
   </main>
 
   <!-- APP VIEW (hidden initially) -->
@@ -1281,8 +1254,7 @@
     const reservationsRef = ref(db, 'reservations');
     console.log("[DEBUG] Firebase initialized, db:", db, "reservationsRef:", reservationsRef);
 
-    const FAMILY_PASSWORD = "refuge2026";
-
+    
     const RESERVATION_COLORS = [
       { value: '#e8c06a', label: 'Or' },
       { value: '#6ab8e8', label: 'Bleu' },
@@ -1794,8 +1766,7 @@
       }
       const prenomInput = document.getElementById('prenom');
       if (prenomInput) prenomInput.style.borderColor = 'rgba(239, 68, 68, 0.5)';
-      const passwordInput = document.getElementById('password');
-      if (passwordInput) passwordInput.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+      
       setTimeout(() => {
         const p = document.getElementById('prenom');
         if (p) p.style.borderColor = '';
@@ -2807,9 +2778,7 @@
           const errorMsg = document.getElementById('errorMsg');
 
           const prenom = prenomInput?.value?.trim();
-          const password = passwordInput?.value;
-
-          console.log("[DEBUG] Login attempt:", prenom, password);
+                    console.log("[DEBUG] Login attempt:", prenom);
 
           if (errorMsg) errorMsg.classList.remove('show');
           if (submitBtn) {
@@ -2820,13 +2789,7 @@
 
           await new Promise(r => setTimeout(r, 600));
 
-          console.log("[DEBUG] Password check:", password, "vs", FAMILY_PASSWORD);
-
-          if (password !== FAMILY_PASSWORD) {
-            showError("Mot de passe incorrect");
-            resetButton();
-            return;
-          }
+          
 
           if (!prenom) {
             showError("Entre ton prénom.");
@@ -2865,19 +2828,7 @@
         });
       }
 
-      // Password toggle
-      const passwordToggle = document.getElementById('passwordToggle');
-      const passwordInput = document.getElementById('password');
-      const eyeIcon = document.getElementById('eyeIcon');
-      if (passwordToggle && passwordInput && eyeIcon) {
-        passwordToggle.addEventListener('click', () => {
-          const isPassword = passwordInput.type === 'password';
-          passwordInput.type = isPassword ? 'text' : 'password';
-          eyeIcon.innerHTML = isPassword
-            ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"></path>'
-            : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
-        });
-      }
+      
 
       // Load saved user
       const savedUser = localStorage.getItem('montorlin-user');
