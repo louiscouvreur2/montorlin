@@ -268,6 +268,7 @@
       -webkit-appearance: none;
       appearance: none;
       min-height: var(--touch-target);
+      min-height: var(--touch-target);
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -550,6 +551,7 @@
     .calendar-day {
       aspect-ratio: 1;
       min-height: clamp(56px, 14vw, 72px);
+      min-height: clamp(56px, 14vw, 72px);
       background: rgba(13, 26, 13, 0.5);
       border: 2px solid rgba(74, 107, 58, 0.3);
       border-radius: var(--radius-sm);
@@ -714,7 +716,30 @@
     .sync-indicator {
       min-height: 32px;
     }
-    /* Mobile-first responsive */
+
+    /* === TOUCH TARGET ENHANCEMENTS === */
+    .btn, button, input[type="button"], input[type="submit"], .calendar-nav-btn, .tab-btn, .modal-close, .photo-modal-nav, .header-btn, .user-avatar {
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+    }
+    input, select, textarea {
+      min-height: var(--touch-target);
+    }
+    .calendar-day {
+      min-height: clamp(56px, 14vw, 72px);
+      aspect-ratio: 1;
+    }
+    .reservation-chip, .color-legend-dot {
+      min-height: 28px;
+    }
+    .album-tab-btn {
+      min-height: 40px;
+      min-width: 40px;
+    }
+    .sync-indicator {
+      min-height: 32px;
+    }
+        /* Mobile-first responsive */
     @media (min-width: 480px) {
       .card { padding: var(--spacing-lg); }
       .form-row { grid-template-columns: 1fr 1fr; }
