@@ -756,7 +756,8 @@
     .upload-zone input { display: none; }
     .upload-zone svg { width: 48px; height: 48px; margin-bottom: 0.75rem; opacity: 0.6; }
     .upload-zone p { margin: 0; font-size: 0.85rem; }
-    .upload-zone small { opacity: 0.6; font-size: 0.7rem; }
+    .upload-zone small {
+      font-size: clamp(0.75rem, 2.5vw, 0.875rem); }
 
     .album-grid {
       display: grid;
@@ -950,9 +951,7 @@
     /* Login Page Enhancements */
     .login-card { max-width: 420px; margin: 1rem auto; text-align: center; }
     .login-footer {
-      text-align: center;
-      margin-top: 1.5rem;
-      font-size: 0.75rem;
+      font-size: clamp(0.7rem, 2.2vw, 0.85rem);
       color: var(--cream-muted);
     }
     .login-footer a { color: var(--gold-light); text-decoration: none; }
