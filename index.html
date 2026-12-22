@@ -547,12 +547,8 @@
       gap: var(--gap-sm);
       min-width: 280px;
     }
-    @media (max-width: 479px) {
-      .calendar-grid { min-width: 100%; gap: var(--gap-md); }
-    }
     .calendar-day {
       aspect-ratio: 1;
-      min-height: clamp(56px, 14vw, 72px);
       min-height: clamp(56px, 14vw, 72px);
       background: rgba(13, 26, 13, 0.5);
       border: 2px solid rgba(74, 107, 58, 0.3);
@@ -565,6 +561,27 @@
       position: relative;
       overflow: hidden;
     }
+    .calendar-day:hover { border-color: var(--gold); background: rgba(212, 168, 67, 0.08); transform: scale(1.02); z-index: 5; }
+    .calendar-day.other-month { opacity: 0.4; }
+    .calendar-day.today { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 168, 67, 0.3); }
+    .day-number { font-size: clamp(0.85rem, 2.8vw, 1.1rem); font-weight: 500; color: var(--cream); line-height: 1; margin-bottom: 2px; }
+    .calendar-day.other-month .day-number { color: var(--cream-dark); }
+    .reservations-list { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; overflow: hidden; }
+    .reservation-chip {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: clamp(0.55rem, 1.8vw, 0.65rem);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    @media (max-width: 479px) {
+      .calendar-grid { min-width: 100%; gap: var(--gap-md); }
+    }
+    
     .calendar-day:hover { border-color: var(--gold); background: rgba(212, 168, 67, 0.08); transform: scale(1.02); z-index: 5; }
     .calendar-day.other-month { opacity: 0.4; }
     .calendar-day.today { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 168, 67, 0.3); }
@@ -704,10 +721,7 @@
     input, select, textarea {
       min-height: var(--touch-target);
     }
-    .calendar-day {
-      min-height: clamp(56px, 14vw, 72px);
-      aspect-ratio: 1;
-    }
+    
     .reservation-chip, .color-legend-dot {
       min-height: 28px;
     }
@@ -727,10 +741,7 @@
     input, select, textarea {
       min-height: var(--touch-target);
     }
-    .calendar-day {
-      min-height: clamp(56px, 14vw, 72px);
-      aspect-ratio: 1;
-    }
+    
     .reservation-chip, .color-legend-dot {
       min-height: 28px;
     }
@@ -750,10 +761,7 @@
     input, select, textarea {
       min-height: var(--touch-target);
     }
-    .calendar-day {
-      min-height: clamp(56px, 14vw, 72px);
-      aspect-ratio: 1;
-    }
+    
     .reservation-chip, .color-legend-dot {
       min-height: 28px;
     }
@@ -790,7 +798,7 @@
     }
     @media (prefers-contrast: high) {
       :root { --cream: #ffffff; --gold: #ffd700; --moss-light: #90ee90; --forest: #000000; --forest-dark: #000000; --forest-light: #1a1a1a; }
-      .calendar-day { border-width: 2px; }
+      
       .btn { border: 2px solid currentColor; }
       input, select, textarea { border-width: 2px; }
     }
