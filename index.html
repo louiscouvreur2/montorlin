@@ -209,6 +209,14 @@
       opacity: 0.6;
     }
     @media (max-width: 479px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding-top: var(--spacing-lg);
+        padding-bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom));
+      }
       .mountains { height: 20vh; min-height: 100px; max-height: 160px; opacity: 0.4; }
     }
     .mountain {
@@ -239,6 +247,14 @@
       filter: drop-shadow(0 0 20px rgba(212, 168, 67, 0.5));
     }
     @media (max-width: 479px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding-top: var(--spacing-lg);
+        padding-bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom));
+      }
       .moon { top: 4%; right: 5%; }
     }
     @keyframes moonGlow {
