@@ -45,7 +45,111 @@
       --gap-md: 8px;
       --gap-lg: 16px;
     }
-    @media (prefers-color-scheme: dark) {
+    
+    /* === FOCUS-WITHIN INTERACTIONS === */
+    .form-group {
+      transition: all 0.2s ease;
+    }
+    .form-group:focus-within {
+      transform: translateY(-1px);
+    }
+    .form-group:focus-within label {
+      color: var(--gold);
+    }
+    .form-group:focus-within input,
+    .form-group:focus-within select,
+    .form-group:focus-within textarea {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.3);
+    }
+    
+    /* === MOUNTAIN OPTIMIZATION === */
+    .mountain {
+      will-change: transform;
+    }
+    
+    /* === MOON GLOW ENHANCEMENT === */
+    .moon {
+      filter: drop-shadow(0 0 20px rgba(212, 168, 67, 0.5));
+    }
+    
+    /* === ENHANCED HOVER/FOCUS STATES === */
+    .card:hover {
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(74, 107, 58, 0.3);
+    }
+    .login-card .logo-icon:hover {
+      transform: scale(1.02);
+    }
+    .tab-bar-btn:hover {
+      background: rgba(212, 168, 67, 0.1);
+      color: var(--gold);
+    }
+    .tab-btn:hover {
+      background: rgba(212, 168, 67, 0.1);
+      color: var(--gold);
+    }
+    .calendar-day:hover {
+      background: rgba(212, 168, 67, 0.12);
+      border-color: var(--gold);
+    }
+    .reservation-item:hover {
+      background: rgba(212, 168, 67, 0.08);
+      border-color: rgba(212, 168, 67, 0.3);
+    }
+    .photo-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+    .upload-zone:hover {
+      border-color: var(--gold);
+      background: rgba(212, 168, 67, 0.1);
+      color: var(--gold);
+    }
+    .photo-modal-nav:hover {
+      background: rgba(212, 168, 67, 0.3);
+      color: var(--gold);
+    }
+    .modal-close:hover {
+      background: rgba(212, 168, 67, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .calendar-nav-btn:hover {
+      background: rgba(212, 168, 67, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .calendar-nav-btn:active {
+      transform: scale(0.95);
+    }
+    .btn:focus-visible,
+    .tab-btn:focus-visible,
+    .tab-bar-btn:focus-visible,
+    .calendar-nav-btn:focus-visible,
+    .modal-close:focus-visible,
+    .photo-modal-nav:focus-visible,
+    .header-btn:focus-visible,
+    .user-avatar:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.3);
+    }
+    ::selection {
+      background: var(--gold);
+      color: var(--forest-dark);
+    }
+
+@media (prefers-color-scheme: dark) {
       :root {
         --forest: #0f1a0f;
         --forest-dark: #081008;
